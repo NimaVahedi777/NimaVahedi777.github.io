@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NimaVahedi777 — Design &amp; Creative Content</title>
+  <meta name="description" content="Portfolio of NimaVahedi777: graphic design, branding and creative content.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f0e8;
+      --ink: #161513;
+      --muted: #6d675d;
+      --line: #d9d2c4;
+      --accent: #e5532d;
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Inter", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+    .logo { font-family: var(--serif); font-size: 26px; text-decoration: none; }
+    .logo span { color: var(--accent); }
+    nav ul { display: flex; gap: 28px; list-style: none; }
+    nav ul a { text-decoration: none; font-size: 15px; color: var(--muted); transition: color .2s; }
+    nav ul a:hover { color: var(--ink); }
+
+    /* Hero */
+    .hero { padding: 120px 0 100px; border-bottom: 1px solid var(--line); }
+    .eyebrow {
+      font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--muted); display: flex; align-items: center; gap: 10px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .hero h1 {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(52px, 9vw, 128px); line-height: .95; letter-spacing: -.02em;
+      margin: 28px 0 36px;
+    }
+    .hero h1 em { color: var(--accent); }
+    .hero p { max-width: 560px; font-size: 19px; color: var(--muted); }
+    .cta { display: flex; gap: 14px; margin-top: 40px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 14px 26px; border-radius: 999px;
+      text-decoration: none; font-weight: 500; font-size: 15px;
+      border: 1px solid var(--ink); transition: background .2s, color .2s;
+    }
+    .btn.solid { background: var(--ink); color: var(--bg); }
+    .btn.solid:hover { background: var(--accent); border-color: var(--accent); }
+    .btn:not(.solid):hover { background: var(--ink); color: var(--bg); }
+
+    /* Sections */
+    section { padding: 100px 0; border-bottom: 1px solid var(--line); }
+    .head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 48px; gap: 20px; flex-wrap: wrap; }
+    .head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5vw, 64px); line-height: 1; }
+    .head p { color: var(--muted); max-width: 380px; }
+
+    /* Work grid */
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 22px; }
+    .card { grid-column: span 4; text-decoration: none; }
+    .card.wide { grid-column: span 8; }
+    .thumb {
+      aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; position: relative;
+      transition: transform .4s cubic-bezier(.2,.7,.2,1);
+    }
+    .card.wide .thumb { aspect-ratio: auto; height: 100%; min-height: 280px; }
+    .card:hover .thumb { transform: translateY(-6px); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tag {
+      position: absolute; top: 14px; left: 14px; font-size: 12px; font-weight: 500;
+      background: rgba(255,255,255,.85); padding: 5px 11px; border-radius: 999px;
+    }
+    .meta { display: flex; justify-content: space-between; margin-top: 14px; font-size: 15px; }
+    .meta b { font-weight: 600; }
+    .meta span { color: var(--muted); }
+    .art { position: absolute; inset: 0; }
+    .a1 { background: radial-gradient(circle at 30% 40%, #e5532d 0 22%, transparent 23%), radial-gradient(circle at 68% 60%, #161513 0 18%, transparent 19%), #f1c9a5; }
+    .a2 { background: repeating-linear-gradient(90deg, #161513 0 14px, #f4f0e8 14px 28px); }
+    .a3 { background: conic-gradient(from 210deg at 50% 60%, #2d4be5, #e5532d, #f2c14e, #2d4be5); }
+    .a4 { background: linear-gradient(160deg, #161513 0 45%, #e5532d 45% 62%, #e9e1d1 62%); }
+    .a5 { background: radial-gradient(circle at 50% 50%, #f2c14e 0 30%, #2d4be5 31% 55%, #161513 56%); }
+    .a6 { background: linear-gradient(90deg, #e9e1d1 50%, #161513 50%); }
+    .a6::after {
+      content: "Aa"; position: absolute; inset: 0; display: grid; place-items: center;
+      font-family: var(--serif); font-size: 140px; color: #e5532d; mix-blend-mode: difference;
+    }
+
+    /* Services */
+    .services { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
+    .svc { padding: 28px 24px 8px 0; }
+    .svc + .svc { padding-left: 24px; border-left: 1px solid var(--line); }
+    .svc .n { font-family: var(--serif); font-size: 22px; color: var(--accent); }
+    .svc h3 { font-size: 19px; font-weight: 600; margin: 12px 0 8px; }
+    .svc p { color: var(--muted); font-size: 15px; }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; }
+    .about blockquote { font-family: var(--serif); font-size: clamp(30px, 3.4vw, 44px); line-height: 1.15; }
+    .about blockquote em { color: var(--accent); }
+    .about .body p + p { margin-top: 18px; }
+    .about .body p { color: var(--muted); }
+    .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+    .tools span { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+
+    /* Contact */
+    .contact { text-align: center; border-bottom: none; padding: 140px 0; }
+    .contact h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(48px, 8vw, 110px); line-height: 1; }
+    .contact h2 a { text-decoration: none; border-bottom: 3px solid var(--accent); }
+    .contact h2 a:hover { color: var(--accent); }
+    .contact p { color: var(--muted); margin-top: 24px; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 14px; color: var(--muted); }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    @media (max-width: 860px) {
+      nav ul { gap: 18px; }
+      .grid { grid-template-columns: 1fr; }
+      .card, .card.wide { grid-column: auto; min-width: 0; }
+      .card.wide .thumb { min-height: 0; height: auto; aspect-ratio: 4 / 3; }
+      .services { grid-template-columns: 1fr 1fr; }
+      .svc:nth-child(3) { padding-left: 0; border-left: none; }
+      .about { grid-template-columns: 1fr; gap: 32px; }
+      .hero { padding: 80px 0 70px; }
+      section { padding: 72px 0; }
+    }
+    @media (max-width: 520px) {
+      nav ul li:nth-child(2) { display: none; }
+      .services { grid-template-columns: 1fr; }
+      .svc + .svc { padding-left: 0; border-left: none; border-top: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <a class="logo" href="#">NimaVahedi777<span>.</span></a>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow"><span class="dot"></span> Design &amp; creative content</div>
+      <h1>Ideas, made<br><em>visible.</em></h1>
+      <p>I design visuals, shape brands and make content that people stop scrolling for — mixing classic craft with new AI tools.</p>
+      <div class="cta">
+        <a class="btn solid" href="#work">See the work</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="head">
+        <h2>Selected work</h2>
+        <p>A growing collection. New projects land here as they're finished.</p>
+      </div>
+      <!--
+        To add a real project: put an image in the /work folder, then replace
+        <div class="art a1"></div> with <img src="work/your-image.jpg" alt="Short description">
+        and update the title and year below it.
+      -->
+      <div class="grid">
+        <a class="card wide" href="#">
+          <div class="thumb"><div class="art a1"></div><span class="tag">In progress</span></div>
+          <div class="meta"><b>Brand identity</b><span>2026</span></div>
+        </a>
+        <a class="card" href="#">
+          <div class="thumb"><div class="art a2"></div><span class="tag">In progress</span></div>
+          <div class="meta"><b>Poster series</b><span>2026</span></div>
+        </a>
+        <a class="card" href="#">
+          <div class="thumb"><div class="art a3"></div><span class="tag">In progress</span></div>
+          <div class="meta"><b>AI visuals</b><span>2026</span></div>
+        </a>
+        <a class="card" href="#">
+          <div class="thumb"><div class="art a4"></div><span class="tag">In progress</span></div>
+          <div class="meta"><b>Social campaign</b><span>2026</span></div>
+        </a>
+        <a class="card" href="#">
+          <div class="thumb"><div class="art a5"></div><span class="tag">In progress</span></div>
+          <div class="meta"><b>Motion &amp; video</b><span>2026</span></div>
+        </a>
+        <a class="card" href="#">
+          <div class="thumb"><div class="art a6"></div><span class="tag">In progress</span></div>
+          <div class="meta"><b>Type experiments</b><span>2026</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="head">
+        <h2>What I do</h2>
+        <p>From a first sketch to finished assets, ready to publish.</p>
+      </div>
+      <div class="services">
+        <div class="svc"><div class="n">01</div><h3>Graphic design</h3><p>Posters, layouts, social visuals and print.</p></div>
+        <div class="svc"><div class="n">02</div><h3>Branding</h3><p>Logos, colour systems and visual identity.</p></div>
+        <div class="svc"><div class="n">03</div><h3>Content</h3><p>Short-form video, motion and storytelling.</p></div>
+        <div class="svc"><div class="n">04</div><h3>AI creative</h3><p>Image and video generation, faster creative workflows.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <blockquote>Good design is a clear idea, told <em>beautifully.</em></blockquote>
+      <div class="body">
+        <p>I'm a designer and creative content maker. I care about strong ideas, clean visuals and work that actually does its job — getting noticed, remembered and understood.</p>
+        <p>This site is built and hosted on GitHub, where I'm documenting my work and what I learn along the way.</p>
+        <div class="tools">
+          <span>Figma</span><span>Photoshop</span><span>Illustrator</span><span>DaVinci Resolve</span><span>AI image &amp; video</span><span>HTML / CSS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Let's make<br>something. <a href="https://github.com/NimaVahedi777">Say hi →</a></h2>
+      <p>Open to collaborations and freelance projects.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="y">2026</span> NimaVahedi777</span>
+      <a href="https://github.com/NimaVahedi777">github.com/NimaVahedi777</a>
+    </div>
+  </footer>
+
+  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+</body>
+</html>
