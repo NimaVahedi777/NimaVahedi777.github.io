@@ -1,6 +1,6 @@
 # NimaVahedi777.github.io
 
-My portfolio site — design, branding and creative content.
+My portfolio site — fashion & beauty photography, videography and courses.
 
 🔗 **Live:** https://NimaVahedi777.github.io
 
