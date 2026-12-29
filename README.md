@@ -1,4 +1,4 @@
-# NimaVahedi777.github.io
+# Nima Vahedi — Portfolio
 
 My portfolio site — fashion & beauty photography, videography and courses.
 
